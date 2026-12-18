@@ -1,0 +1,6 @@
+{
+  "name": "minder-experiments",
+  "version": "0.0.1",
+  "private": true,
+  "description": "Dummy app for the Minder lab. Main has no dependencies. The vulnerable versions live in lab/pr/ until you open the pull request."
+}

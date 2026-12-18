@@ -1,0 +1,51 @@
+---
+version: v1
+type: profile
+name: minder-experiments
+display_name: Minder experiments lab
+context:
+  provider: github
+alert: "on"
+remediate: "off"
+repository:
+  - type: repo_visibility
+    def:
+      visibility: private
+  - type: branch_protection_enabled
+    params:
+      branch: main
+    def: {}
+  - type: branch_protection_require_pull_requests
+    params:
+      branch: main
+    def:
+      required_pull_request_reviews: true
+  - type: branch_protection_allow_force_pushes
+    params:
+      branch: main
+    def: {}
+  - type: branch_protection_allow_deletions
+    params:
+      branch: main
+    def: {}
+  - type: dependabot_configured
+    name: npm_dependabot
+    def:
+      package_ecosystem: npm
+      schedule_interval: weekly
+      apply_if_file: package.json
+  - type: permissive_license
+    def: {}
+  - type: secret_scanning
+    def:
+      skip_private_repos: false
+pull_request:
+  - type: pr_vulnerability_check
+    def:
+      action: profile_only
+      ecosystem_config:
+        - name: npm
+          vulnerability_database_type: osv
+          vulnerability_database_endpoint: https://api.osv.dev/v1/query
+          package_repository:
+            url: https://registry.npmjs.org
