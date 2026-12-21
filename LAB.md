@@ -547,18 +547,26 @@ cd /home/ani/Documents/opensource/minder_experiments_ninjax
 /home/ani/Documents/opensource/ninjax-git checkout -b ninjax-backend-ok
 ```
 
-This laptop's SSH keys currently sign in to GitHub as `KakshiDEV56`. A push from this machine is still the owner until `NinjaX295` has its own SSH key or HTTPS login on the laptop. After that login exists, make the rightful backend commit with the wrapper, push as `NinjaX295`, and open the pull request from that account.
+The `NinjaX295` SSH host on this laptop is `github.com-ninjax`. After the invitation was accepted, that account pushed both experiment branches.
 
-Then read Minder:
+### What Minder did
 
-```bash
-cd /home/ani/Documents/opensource/minder
-./bin/minder entity list --type pull_request
-./bin/minder profile status list --name minder-experiments --detailed
-./bin/minder history list
-```
+Backend change, `ninjax-backend-change`, commit `c94c181`, file `backend/server.js`:
 
-Repeat with a wrong commit that edits `frontend/app.js`. The GitHub check `backend-paths-only` should fail. Minder still records the pull request if the webhook arrives. The current profile does not turn a frontend edit into a Minder Failure by itself.
+- GitHub recorded the author as `NinjaX295`.
+- The webhook `push` delivery returned `200`.
+- Minder re-evaluated the repository and stayed Success.
+- No pull request was opened, so `entity list --type pull_request` stayed empty.
+
+Frontend change, `ninjax-frontend-change`, commit `1e30668`, file `frontend/app.js`:
+
+- GitHub recorded the author as `NinjaX295`.
+- The webhook `push` delivery returned `200`.
+- Minder re-evaluated the repository and stayed Success.
+- No pull request entity was created.
+- Minder did not mark the frontend edit as Failure. The current profile does not check folder permission.
+
+The owner token cannot open the pull requests. GitHub returns `403` and asks for `pull_requests=write`. Until a pull request exists, Minder has no pull-request row to evaluate. The backend-only check also has to be on `main` before it can fail a `NinjaX295` frontend pull request.
 
 ## 11. Stop the viewer from changing policy
 
