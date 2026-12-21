@@ -10,7 +10,7 @@ remediate: "off"
 repository:
   - type: repo_visibility
     def:
-      visibility: private
+      visibility: public
   - type: branch_protection_enabled
     params:
       branch: main
