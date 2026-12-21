@@ -34,6 +34,14 @@ The next lab steps are written in [LAB.md](LAB.md) section 10. They add the lice
 
 This repository is owned by the user `KakshiDEV56`. GitHub accepts a push-restriction list only on organization-owned repositories. Owner-only write access on this personal repository is the collaborator list: `KakshiDEV56` is currently the only account that can push.
 
+## 21 Dec 2026 — Secondary account NinjaX295
+
+`NinjaX295` exists on GitHub. A write invitation was created for `KakshiDEV56/minder_experiments`. The account has to accept it while signed in as `NinjaX295`.
+
+Folder-only access is not available on this personal public repository. A push ruleset was rejected: public repos cannot have push rules, and only organization-owned repos can have push rules. The substitute is `CODEOWNERS` plus the `backend-only-collaborator` pull request check, which fails when `NinjaX295` changes a file outside `backend/`.
+
+The secondary git identity is the wrapper `/home/ani/Documents/opensource/ninjax-git` and the clone `/home/ani/Documents/opensource/minder_experiments_ninjax`. It sets `NinjaX295 <aniteshk809@gmail.com>` without changing the laptop git config. This laptop still authenticates to GitHub as `KakshiDEV56`, so a real `NinjaX295` push needs that account's own credentials.
+
 ## 21 Dec 2026 — `minder.revvfi.xyz` showed `DNS_PROBE_FINISHED_NXDOMAIN`
 
 ### What we were doing
