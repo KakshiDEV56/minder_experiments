@@ -2,5 +2,9 @@
   "name": "minder-experiments",
   "version": "0.0.1",
   "private": true,
-  "description": "Dummy app for the Minder lab. Main has no dependencies. The vulnerable versions live in lab/pr/ until you open the pull request."
+  "description": "Pull-request fixture. lodash 4.17.20 has a published OSV advisory fixed in 4.17.21. request 2.88.2 is the deprecated HTTP client.",
+  "dependencies": {
+    "lodash": "4.17.20",
+    "request": "2.88.2"
+  }
 }
