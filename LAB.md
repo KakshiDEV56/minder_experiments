@@ -36,7 +36,7 @@ Use two GitHub accounts.
 | Account | Who | Role in this lab |
 | --- | --- | --- |
 | A | `KakshiDEV56` | Owns the repo. Logs in to Minder first, so this user is admin of the Minder project. Creates the token Minder uses. |
-| B | A second GitHub user you create | First joins the Minder project as `viewer`. Later gets Write access on the GitHub repo and opens the pull request. |
+| B | `NinjaX295`, email `aniteshk809@gmail.com` | Secondary experiment account. Invited as a write collaborator. Allowed to change `backend/` only. First joins the Minder project as `viewer`. |
 
 Keep account A in your normal browser. Use a private window for account B, so the two GitHub sessions stay separate.
 
@@ -510,6 +510,64 @@ cd /home/ani/Documents/opensource/minder
 
 `pr_vulnerability_check` should be Failure and should name `lodash`. Because this pull request was opened by the same account Minder uses, a later `review` action can comment and cannot request changes. Section 12 is the second-account version of this check.
 
+## 10a. Secondary account, backend-only changes, and a separate git identity
+
+Account B is `NinjaX295`. The invitation is already sent, with write access:
+
+```text
+https://github.com/KakshiDEV56/minder_experiments/invitations
+```
+
+Sign in as `NinjaX295` and accept it. Until that account accepts, it cannot push.
+
+This repository is a personal public repository. GitHub cannot grant folder-only collaborator permission here. A push ruleset that blocks `frontend/` is rejected with `Source public repos cannot have push rules` and `Source only org-owned repos can have push rules`. Write access on GitHub is repository-wide.
+
+The lab therefore uses three controls together:
+
+1. `NinjaX295` is a write collaborator, so the account can push a topic branch and open a pull request.
+2. `.github/CODEOWNERS` names `@KakshiDEV56` for every path. `/backend/` also names `@NinjaX295`.
+3. The `backend-only-collaborator` check fails a pull request opened by `NinjaX295` when any changed file is outside `backend/`.
+
+A rightful change edits only `backend/server.js`. A wrong change edits `frontend/app.js`, or any file outside `backend/`. GitHub can still receive the wrong branch push, because folder permissions are not available. The pull request check is what marks that wrong change. Minder does not decide folder permission. Minder evaluates the repository and the pull request after GitHub accepts the event. A backend-only pull request can still pass the current profile if it adds no vulnerable lockfile change. A pull request that adds `lodash` 4.17.20 is the Minder Failure case from section 12.
+
+`main`, `backend`, and `frontend` stay protected. `NinjaX295` cannot push those branches directly. The account pushes a topic branch, then opens a pull request.
+
+### Separate git identity for NinjaX295
+
+Do not change the laptop git config. The owner identity stays `KakshiDEV56`. The secondary clone and wrapper are:
+
+- Clone: `/home/ani/Documents/opensource/minder_experiments_ninjax`
+- Wrapper: `/home/ani/Documents/opensource/ninjax-git`
+
+The wrapper sets the commit author and committer to `NinjaX295 <aniteshk809@gmail.com>` for that one command.
+
+```bash
+cd /home/ani/Documents/opensource/minder_experiments_ninjax
+/home/ani/Documents/opensource/ninjax-git status
+/home/ani/Documents/opensource/ninjax-git checkout -b ninjax-backend-ok
+```
+
+The `NinjaX295` SSH host on this laptop is `github.com-ninjax`. After the invitation was accepted, that account pushed both experiment branches.
+
+### What Minder did
+
+Backend change, `ninjax-backend-change`, commit `c94c181`, file `backend/server.js`:
+
+- GitHub recorded the author as `NinjaX295`.
+- The webhook `push` delivery returned `200`.
+- Minder re-evaluated the repository and stayed Success.
+- No pull request was opened, so `entity list --type pull_request` stayed empty.
+
+Frontend change, `ninjax-frontend-change`, commit `1e30668`, file `frontend/app.js`:
+
+- GitHub recorded the author as `NinjaX295`.
+- The webhook `push` delivery returned `200`.
+- Minder re-evaluated the repository and stayed Success.
+- No pull request entity was created.
+- Minder did not mark the frontend edit as Failure. The current profile does not check folder permission.
+
+The owner token cannot open the pull requests. GitHub returns `403` and asks for `pull_requests=write`. Until a pull request exists, Minder has no pull-request row to evaluate. The backend-only check also has to be on `main` before it can fail a `NinjaX295` frontend pull request.
+
 ## 11. Stop the viewer from changing policy
 
 Create account B on GitHub yourself. Open a private browser window and sign in as account B.
@@ -656,6 +714,8 @@ Minder comments on the open pull request. A `review` action can request changes 
 | `lab/fixes/dependabot.yml` | Copy to `.github/dependabot.yml` to clear `npm_dependabot`. |
 | `lab/pr/package.json` | Pull-request copy of the manifest. |
 | `lab/pr/package-lock.json` | The file the vulnerability rule parses. |
+| `.github/CODEOWNERS` | Owner for every path. `backend/` also lists `NinjaX295`. |
+| `.github/workflows/backend-only-collaborator.yml` | Fails a `NinjaX295` pull request that changes a file outside `backend/`. |
 
 ## 15. Limits
 
