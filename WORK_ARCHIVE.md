@@ -34,6 +34,40 @@ The next lab steps are written in [LAB.md](LAB.md) section 10. They add the lice
 
 This repository is owned by the user `KakshiDEV56`. GitHub accepts a push-restriction list only on organization-owned repositories. Owner-only write access on this personal repository is the collaborator list: `KakshiDEV56` is currently the only account that can push.
 
+## 21 Dec 2026 — Secondary account NinjaX295
+
+`NinjaX295` exists on GitHub. A write invitation was created for `KakshiDEV56/minder_experiments`. The account has to accept it while signed in as `NinjaX295`.
+
+Folder-only access is not available on this personal public repository. A push ruleset was rejected: public repos cannot have push rules, and only organization-owned repos can have push rules. The substitute is `CODEOWNERS` plus the `backend-only-collaborator` pull request check, which fails when `NinjaX295` changes a file outside `backend/`.
+
+The secondary git identity is the wrapper `/home/ani/Documents/opensource/ninjax-git` and the clone `/home/ani/Documents/opensource/minder_experiments_ninjax`. It sets `NinjaX295 <aniteshk809@gmail.com>` without changing the laptop git config. After the SSH key was added and the invitation was accepted, pushes from that clone authenticated as `NinjaX295`.
+
+## 21 Dec 2026 — NinjaX295 backend change, then frontend change
+
+`NinjaX295` accepted write access. Two commits were pushed from that account.
+
+Backend change, the allowed path:
+
+- Branch `ninjax-backend-change`
+- Commit `c94c181`
+- Author and GitHub login `NinjaX295 <aniteshk809@gmail.com>`
+- File changed: `backend/server.js`
+- Webhook `create` and `push` deliveries returned `200`
+
+Minder received those webhooks and re-evaluated the repository at `2026-12-21T08:52:28Z`. Profile `minder-experiments` stayed Success. `entity list --type pull_request` stayed empty, because no pull request was opened. The owner token cannot create pull requests: GitHub returned `403 Resource not accessible by personal access token`, and the missing permission is `pull_requests=write`.
+
+Frontend change, the path this collaborator should not use:
+
+- Branch `ninjax-frontend-change`
+- Commit `1e30668`
+- Author and GitHub login `NinjaX295 <aniteshk809@gmail.com>`
+- File changed: `frontend/app.js`
+- Webhook `create` and `push` deliveries returned `200`
+
+Minder again re-evaluated the repository, at `2026-12-21T08:53:07Z`. Profile status stayed Success. No pull request entity was created. Minder did not treat the frontend edit as a Failure. The current profile checks repository settings and pull-request dependencies. It does not check which folder a collaborator changed.
+
+The backend-only GitHub check is still only on `lab-backend-access`, not on `main`, so it did not run for these pushes.
+
 ## 21 Dec 2026 — `minder.revvfi.xyz` showed `DNS_PROBE_FINISHED_NXDOMAIN`
 
 ### What we were doing

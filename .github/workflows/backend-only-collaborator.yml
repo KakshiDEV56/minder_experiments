@@ -1,0 +1,50 @@
+name: backend-only-collaborator
+
+on:
+  pull_request:
+    branches:
+      - main
+      - backend
+      - frontend
+
+jobs:
+  backend-paths-only:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Allow NinjaX295 to change only backend files
+        env:
+          AUTHOR: ${{ github.event.pull_request.user.login }}
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          set -euo pipefail
+          if [ "$AUTHOR" != "NinjaX295" ]; then
+            echo "Pull request author ${AUTHOR} is not the backend-only collaborator."
+            exit 0
+          fi
+
+          git fetch origin "$BASE_REF"
+          mapfile -t files < <(git diff --name-only "origin/${BASE_REF}...HEAD")
+          if [ "${#files[@]}" -eq 0 ]; then
+            echo "No changed files."
+            exit 0
+          fi
+
+          bad=()
+          for file in "${files[@]}"; do
+            case "$file" in
+              backend/*) ;;
+              *) bad+=("$file") ;;
+            esac
+          done
+
+          if [ "${#bad[@]}" -ne 0 ]; then
+            echo "NinjaX295 may change only files under backend/."
+            printf 'Outside backend/: %s\n' "${bad[@]}"
+            exit 1
+          fi
+
+          echo "All changed files are under backend/."
