@@ -1,0 +1,6 @@
+# Default owner for every path.
+* @KakshiDEV56
+
+# Backend changes may be proposed by the lab collaborator.
+# Merges to a protected branch still need the owner review already required on main, backend, and frontend.
+/backend/ @KakshiDEV56 @NinjaX295
