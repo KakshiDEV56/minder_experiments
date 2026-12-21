@@ -14,3 +14,5 @@ const server = http.createServer((req, res) => {
 server.listen(port, "127.0.0.1", () => {
   console.log("dummy backend listening on http://127.0.0.1:" + port);
 });
+
+// Control fixture: NinjaX295 changed only backend/server.js.
