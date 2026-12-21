@@ -1,0 +1,54 @@
+name: lab-artifact
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+  id-token: write
+  attestations: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Log in to GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build and push unsigned image
+        run: |
+          mkdir -p /tmp/unsigned
+          printf 'FROM scratch\nLABEL lab=unsigned\n' > /tmp/unsigned/Dockerfile
+          docker build -t ghcr.io/kakshidev56/minder-lab-unsigned:lab /tmp/unsigned
+          docker push ghcr.io/kakshidev56/minder-lab-unsigned:lab
+
+      - name: Build and push image to sign
+        id: signed
+        run: |
+          mkdir -p /tmp/signed
+          printf 'FROM scratch\nLABEL lab=signed\n' > /tmp/signed/Dockerfile
+          docker build -t ghcr.io/kakshidev56/minder-lab-signed:lab /tmp/signed
+          docker push ghcr.io/kakshidev56/minder-lab-signed:lab
+          digest=$(docker inspect --format='{{index .RepoDigests 0}}' ghcr.io/kakshidev56/minder-lab-signed:lab | cut -d@ -f2)
+          echo "digest=$digest" >> "$GITHUB_OUTPUT"
+
+      - name: Install cosign
+        uses: sigstore/cosign-installer@v3
+
+      - name: Sign the image
+        env:
+          DIGEST: ${{ steps.signed.outputs.digest }}
+        run: cosign sign --yes "ghcr.io/kakshidev56/minder-lab-signed@${DIGEST}"
+
+      - name: Attest provenance
+        uses: actions/attest-build-provenance@v2
+        with:
+          subject-name: ghcr.io/kakshidev56/minder-lab-signed
+          subject-digest: ${{ steps.signed.outputs.digest }}
+          push-to-registry: true
