@@ -708,8 +708,6 @@ Minder comments on the open pull request. A `review` action can request changes 
 | `lab/pr/package-lock.json` | The file the vulnerability rule parses. |
 | `.github/CODEOWNERS` | Owner for every path. `backend/` also lists `NinjaX295`. |
 | `.github/workflows/backend-only-collaborator.yml` | Fails a `NinjaX295` pull request that changes a file outside `backend/`. |
-| `.github/CODEOWNERS` | Owner for every path. `backend/` also lists `NinjaX295`. |
-| `.github/workflows/backend-only-collaborator.yml` | Fails a `NinjaX295` pull request that changes a file outside `backend/`. |
 
 ## 15. Limits
 
