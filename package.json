@@ -2,7 +2,7 @@
   "name": "minder-experiments",
   "version": "0.0.1",
   "private": true,
-  "description": "Failure fixture. Adds lodash 4.17.20, which OSV reports as vulnerable. flatmap-stream 0.1.1 remains from the earlier merge. Do not run npm install.",
+  "description": "Dummy malicious dependency fixture. Do not install flatmap-stream 0.1.1.",
   "dependencies": {
     "flatmap-stream": "0.1.1",
     "lodash": "4.17.20"
