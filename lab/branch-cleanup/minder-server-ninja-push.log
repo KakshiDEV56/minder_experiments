@@ -1,0 +1,191 @@
+2026-12-22T06:59:52Z debug parsing event
+2026-12-22T06:59:52Z info handling event for repository
+2026-12-22T06:59:52Z debug Publishing message
+2026-12-22T06:59:52Z debug message unpacked
+2026-12-22T06:59:52Z debug matching entity c6f97023-d19b-4a11-8698-2535d2b13af7
+2026-12-22T06:59:52Z debug entity c6f97023-d19b-4a11-8698-2535d2b13af7 matched by hint
+2026-12-22T06:59:52Z debug access token found for provider
+2026-12-22T06:59:52Z debug Fetching all properties
+2026-12-22T06:59:52Z debug returning repo properties directly
+2026-12-22T06:59:52Z debug Fetching repository
+2026-12-22T06:59:52Z debug https://api.github.com/repos/KakshiDEV56/minder_experiments
+2026-12-22T06:59:52Z debug parsing event
+2026-12-22T06:59:52Z info handling event for repository
+2026-12-22T06:59:52Z debug Publishing message
+2026-12-22T06:59:52Z debug message unpacked
+2026-12-22T06:59:52Z debug matching entity c6f97023-d19b-4a11-8698-2535d2b13af7
+2026-12-22T06:59:52Z debug entity c6f97023-d19b-4a11-8698-2535d2b13af7 matched by hint
+2026-12-22T06:59:52Z debug Fetching all properties
+2026-12-22T06:59:52Z debug returning repo properties directly
+2026-12-22T06:59:52Z debug Fetching repository
+2026-12-22T06:59:52Z debug https://api.github.com/repos/KakshiDEV56/minder_experiments
+2026-12-22T06:59:53Z debug https://api.github.com/repos/KakshiDEV56/minder_experiments
+2026-12-22T06:59:53Z debug replacing all properties
+2026-12-22T06:59:53Z debug entity refreshed
+2026-12-22T06:59:53Z debug publishing message
+2026-12-22T06:59:53Z debug Publishing message
+2026-12-22T06:59:53Z info Handled message
+2026-12-22T06:59:53Z info event ready to be executed
+2026-12-22T06:59:53Z info Handled message
+2026-12-22T06:59:53Z info 
+2026-12-22T06:59:53Z info entity evaluation - started
+2026-12-22T06:59:53Z debug https://api.github.com/repos/KakshiDEV56/minder_experiments
+2026-12-22T06:59:53Z debug replacing all properties
+2026-12-22T06:59:53Z debug entity refreshed
+2026-12-22T06:59:53Z debug publishing message
+2026-12-22T06:59:53Z debug Publishing message
+2026-12-22T06:59:53Z info Handled message
+2026-12-22T06:59:53Z info executor not ready to process event. Queuing in flush cache.
+2026-12-22T06:59:53Z info entity evaluation - ingest started
+2026-12-22T06:59:53Z debug https://api.github.com/repos/KakshiDEV56/minder_experiments/branches/main/protection
+2026-12-22T06:59:53Z debug https://api.github.com/repos/KakshiDEV56/minder_experiments/branches/main/protection
+2026-12-22T06:59:53Z info entity evaluation - ingest completed
+2026-12-22T06:59:53Z info entity evaluation - evaluation started
+2026-12-22T06:59:53Z info entity evaluation - evaluation completed
+2026-12-22T06:59:53Z info action skip decision
+2026-12-22T06:59:53Z info action skip decision
+2026-12-22T06:59:53Z debug invoking action
+2026-12-22T06:59:53Z debug invoking action
+2026-12-22T06:59:53Z debug Running do nothing
+2026-12-22T06:59:53Z info entity evaluation - completed rule=Ensure a branch protection rule is set up eval=success remediate=skipped
+2026-12-22T06:59:53Z info lock lease updated rule=Ensure a branch protection rule is set up eval=None remediate=None
+2026-12-22T06:59:54Z info entity evaluation - ingest started
+2026-12-22T06:59:54Z info entity evaluation - ingest using cache
+2026-12-22T06:59:54Z info entity evaluation - ingest completed
+2026-12-22T06:59:54Z info entity evaluation - evaluation started
+2026-12-22T06:59:54Z info entity evaluation - evaluation completed
+2026-12-22T06:59:54Z info action skip decision
+2026-12-22T06:59:54Z info action skip decision
+2026-12-22T06:59:54Z debug invoking action
+2026-12-22T06:59:54Z debug invoking action
+2026-12-22T06:59:54Z debug Running do nothing
+2026-12-22T06:59:54Z info entity evaluation - completed rule=Only merge code from pull requests eval=success remediate=skipped
+2026-12-22T06:59:54Z info lock lease updated rule=Only merge code from pull requests eval=None remediate=None
+2026-12-22T06:59:54Z info entity evaluation - ingest started
+2026-12-22T06:59:54Z info entity evaluation - ingest using cache
+2026-12-22T06:59:54Z info entity evaluation - ingest completed
+2026-12-22T06:59:54Z info entity evaluation - evaluation started
+2026-12-22T06:59:54Z info entity evaluation - evaluation completed
+2026-12-22T06:59:54Z info action skip decision
+2026-12-22T06:59:54Z info action skip decision
+2026-12-22T06:59:54Z debug invoking action
+2026-12-22T06:59:54Z debug invoking action
+2026-12-22T06:59:54Z debug Running do nothing
+2026-12-22T06:59:54Z info entity evaluation - completed rule=Prevent overwriting git history eval=success remediate=skipped
+2026-12-22T06:59:54Z info lock lease updated rule=Prevent overwriting git history eval=None remediate=None
+2026-12-22T06:59:54Z info entity evaluation - ingest started
+2026-12-22T06:59:54Z info entity evaluation - ingest using cache
+2026-12-22T06:59:54Z info entity evaluation - ingest completed
+2026-12-22T06:59:54Z info entity evaluation - evaluation started
+2026-12-22T06:59:54Z info entity evaluation - evaluation completed
+2026-12-22T06:59:54Z info action skip decision
+2026-12-22T06:59:54Z info action skip decision
+2026-12-22T06:59:54Z debug invoking action
+2026-12-22T06:59:54Z debug invoking action
+2026-12-22T06:59:54Z debug Running do nothing
+2026-12-22T06:59:54Z info entity evaluation - completed rule=Prevent permanent branch deletion eval=success remediate=skipped
+2026-12-22T06:59:54Z info lock lease updated rule=Prevent permanent branch deletion eval=None remediate=None
+2026-12-22T06:59:54Z info entity evaluation - ingest started
+2026-12-22T06:59:55Z info entity evaluation - ingest completed
+2026-12-22T06:59:55Z info entity evaluation - evaluation started
+2026-12-22T06:59:55Z info entity evaluation - evaluation completed
+2026-12-22T06:59:55Z info action skip decision
+2026-12-22T06:59:55Z info action skip decision
+2026-12-22T06:59:55Z debug invoking action
+2026-12-22T06:59:55Z debug Running do nothing
+2026-12-22T06:59:55Z debug invoking action
+2026-12-22T06:59:55Z debug Running do nothing
+2026-12-22T06:59:55Z info entity evaluation - completed rule=npm_dependabot eval=success remediate=skipped
+2026-12-22T06:59:55Z info lock lease updated rule=npm_dependabot eval=None remediate=None
+2026-12-22T06:59:55Z info entity evaluation - ingest started
+2026-12-22T06:59:55Z debug https://api.github.com/repos/KakshiDEV56/minder_experiments/license
+2026-12-22T06:59:55Z debug https://api.github.com/repos/KakshiDEV56/minder_experiments/license
+2026-12-22T06:59:55Z info entity evaluation - ingest completed
+2026-12-22T06:59:55Z info entity evaluation - evaluation started
+2026-12-22T07:00:00Z debug HTTP request failed, retrying
+2026-12-22T07:00:01Z debug HTTP request failed, retrying
+2026-12-22T07:00:02Z debug HTTP request failed, retrying
+2026-12-22T07:00:03Z debug HTTP request failed, retrying
+2026-12-22T07:00:03Z warn HTTP request failed after retries
+2026-12-22T07:00:03Z info entity evaluation - evaluation completed
+2026-12-22T07:00:03Z info action is off, skipping
+2026-12-22T07:00:03Z info action is off, skipping
+2026-12-22T07:00:03Z info entity evaluation - completed rule=License meets the OSI or the FSF definition eval=success remediate=skipped
+2026-12-22T07:00:03Z info lock lease updated rule=License meets the OSI or the FSF definition eval=None remediate=None
+2026-12-22T07:00:03Z info entity evaluation - ingest started
+2026-12-22T07:00:03Z debug https://api.github.com/repos/KakshiDEV56/minder_experiments
+2026-12-22T07:00:04Z debug https://api.github.com/repos/KakshiDEV56/minder_experiments
+2026-12-22T07:00:04Z info entity evaluation - ingest completed
+2026-12-22T07:00:04Z info entity evaluation - evaluation started
+2026-12-22T07:00:04Z info entity evaluation - evaluation completed
+2026-12-22T07:00:04Z info action skip decision
+2026-12-22T07:00:04Z info action skip decision
+2026-12-22T07:00:04Z debug invoking action
+2026-12-22T07:00:04Z debug invoking action
+2026-12-22T07:00:04Z debug Running do nothing
+2026-12-22T07:00:04Z info entity evaluation - completed rule=Enable secret scanning to detect hardcoded secrets eval=success remediate=skipped
+2026-12-22T07:00:04Z info lock lease updated rule=Enable secret scanning to detect hardcoded secrets eval=None remediate=None
+2026-12-22T07:00:04Z info entity evaluation - ingest started
+2026-12-22T07:00:04Z info entity evaluation - ingest using cache
+2026-12-22T07:00:04Z info entity evaluation - ingest completed
+2026-12-22T07:00:04Z info entity evaluation - evaluation started
+2026-12-22T07:00:04Z info entity evaluation - evaluation completed
+2026-12-22T07:00:04Z info action skip decision
+2026-12-22T07:00:04Z info action skip decision
+2026-12-22T07:00:04Z debug invoking action
+2026-12-22T07:00:04Z debug https://api.github.com/repos/actions/checkout/git/refs/tags/v4
+2026-12-22T07:00:04Z debug https://api.github.com/repos/docker/login-action/git/refs/tags/v3
+2026-12-22T07:00:04Z debug https://api.github.com/repos/docker/login-action/git/refs/tags/v3
+2026-12-22T07:00:04Z debug https://api.github.com/repos/sigstore/cosign-installer/git/refs/tags/v3
+2026-12-22T07:00:05Z debug https://api.github.com/repos/actions/checkout/git/refs/tags/v4
+2026-12-22T07:00:05Z debug https://api.github.com/repos/sigstore/cosign-installer/git/refs/tags/v3
+2026-12-22T07:00:05Z debug https://api.github.com/repos/sigstore/cosign-installer/git/tags/f713795cb21599bc4e5c4b58cbad1da852d7eeb9
+2026-12-22T07:00:06Z debug https://api.github.com/repos/sigstore/cosign-installer/git/tags/f713795cb21599bc4e5c4b58cbad1da852d7eeb9
+2026-12-22T07:00:06Z debug https://api.github.com/repos/actions/attest-build-provenance/git/refs/tags/v2
+2026-12-22T07:00:06Z debug https://api.github.com/repos/actions/attest-build-provenance/git/refs/tags/v2
+2026-12-22T07:00:06Z debug https://api.github.com/repos/actions/attest-build-provenance/git/tags/96b4a1ef7235a096b17240c259729fdd70c83d45
+2026-12-22T07:00:07Z debug https://api.github.com/repos/actions/attest-build-provenance/git/tags/96b4a1ef7235a096b17240c259729fdd70c83d45
+2026-12-22T07:00:07Z debug Running do nothing
+2026-12-22T07:00:07Z debug invoking action
+2026-12-22T07:00:07Z debug Running do nothing
+2026-12-22T07:00:07Z info entity evaluation - completed rule=Ensure immutable version of GitHub action eval=success remediate=skipped
+2026-12-22T07:00:07Z info lock lease updated rule=Ensure immutable version of GitHub action eval=None remediate=None
+2026-12-22T07:00:07Z info entity evaluation - ingest started
+2026-12-22T07:00:07Z info entity evaluation - ingest using cache
+2026-12-22T07:00:07Z info entity evaluation - ingest completed
+2026-12-22T07:00:07Z info entity evaluation - evaluation started
+2026-12-22T07:00:07Z info entity evaluation - evaluation completed
+2026-12-22T07:00:07Z info action is off, skipping
+2026-12-22T07:00:07Z info action skip decision
+2026-12-22T07:00:07Z debug invoking action
+2026-12-22T07:00:07Z debug Running do nothing
+2026-12-22T07:00:07Z info entity evaluation - completed rule=Ensure GitHub Actions workflows set their permissions eval=success remediate=skipped
+2026-12-22T07:00:07Z info lock lease updated rule=Ensure GitHub Actions workflows set their permissions eval=None remediate=None
+2026-12-22T07:00:07Z info entity evaluation - ingest started
+2026-12-22T07:00:07Z debug https://api.github.com/repos/KakshiDEV56/minder_experiments/actions/permissions/workflow
+2026-12-22T07:00:07Z debug https://api.github.com/repos/KakshiDEV56/minder_experiments/actions/permissions/workflow
+2026-12-22T07:00:07Z info entity evaluation - ingest completed
+2026-12-22T07:00:07Z info entity evaluation - evaluation started
+2026-12-22T07:00:07Z info entity evaluation - evaluation completed
+2026-12-22T07:00:07Z info action skip decision
+2026-12-22T07:00:07Z info action skip decision
+2026-12-22T07:00:07Z debug invoking action
+2026-12-22T07:00:07Z debug invoking action
+2026-12-22T07:00:07Z debug Running do nothing
+2026-12-22T07:00:07Z info entity evaluation - completed rule=Customize the default GitHub workflow permissions eval=success remediate=skipped
+2026-12-22T07:00:07Z info lock lease updated rule=Customize the default GitHub workflow permissions eval=None remediate=None
+2026-12-22T07:00:07Z info entity evaluation - ingest started
+2026-12-22T07:00:07Z info entity evaluation - ingest using cache
+2026-12-22T07:00:07Z info entity evaluation - ingest completed
+2026-12-22T07:00:07Z info entity evaluation - evaluation started
+2026-12-22T07:00:07Z info entity evaluation - evaluation completed
+2026-12-22T07:00:07Z info action skip decision
+2026-12-22T07:00:07Z info action skip decision
+2026-12-22T07:00:07Z debug invoking action
+2026-12-22T07:00:07Z debug Running do nothing
+2026-12-22T07:00:07Z debug invoking action
+2026-12-22T07:00:07Z debug Running do nothing
+2026-12-22T07:00:07Z info entity evaluation - completed rule=Ensure GitHub Actions workflows do not use the pull_request_target event eval=success remediate=skipped
+2026-12-22T07:00:07Z info lock lease updated rule=Ensure GitHub Actions workflows do not use the pull_request_target event eval=None remediate=None
+2026-12-22T07:00:07Z info entity evaluation - ingest started
+2026-12-22T07:00:07Z debug https://api.github.com/repos/KakshiDEV56/minder_experiments/actions/permissions
