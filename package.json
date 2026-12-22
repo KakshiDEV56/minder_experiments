@@ -2,7 +2,7 @@
   "name": "minder-experiments",
   "version": "0.0.1",
   "private": true,
-  "description": "Pull-request fixture. flatmap-stream 0.1.1 is a removed npm malware package. OSV lists MAL-2025-20690 for that version. Do not install it.",
+  "description": "Dummy malicious dependency fixture. Do not install flatmap-stream 0.1.1.",
   "dependencies": {
     "flatmap-stream": "0.1.1"
   }
