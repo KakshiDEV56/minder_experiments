@@ -4,6 +4,7 @@
   "private": true,
   "description": "Dummy malicious dependency fixture. Do not install flatmap-stream 0.1.1.",
   "dependencies": {
-    "flatmap-stream": "0.1.1"
+    "flatmap-stream": "0.1.1",
+    "lodash": "4.17.20"
   }
 }
