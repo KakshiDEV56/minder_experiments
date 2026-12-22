@@ -2,9 +2,10 @@
   "name": "minder-experiments",
   "version": "0.0.1",
   "private": true,
-  "description": "Dummy malicious dependency fixture. Do not install flatmap-stream 0.1.1.",
+  "description": "Review-comment fixture. Adds request 2.88.2, which OSV reports as vulnerable. Do not run npm install.",
   "dependencies": {
     "flatmap-stream": "0.1.1",
-    "lodash": "4.17.20"
+    "lodash": "4.17.20",
+    "request": "2.88.2"
   }
 }
