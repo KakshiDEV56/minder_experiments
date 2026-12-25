@@ -2,10 +2,11 @@
   "name": "minder-experiments",
   "version": "0.0.1",
   "private": true,
-  "description": "Review-comment fixture. Adds request 2.88.2, which OSV reports as vulnerable. Do not run npm install.",
+  "description": "Novu alert fixture. Adds minimist 1.2.5, which OSV reports as vulnerable. Do not run npm install.",
   "dependencies": {
     "flatmap-stream": "0.1.1",
     "lodash": "4.18.1",
-    "request": "2.88.2"
+    "request": "2.88.2",
+    "minimist": "1.2.5"
   }
 }
