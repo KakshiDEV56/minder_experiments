@@ -1,0 +1,28 @@
+name: lab-artifact-unsigned-webhook
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Log in to GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build and push unsigned webhook image
+        run: |
+          mkdir -p /tmp/unsigned-webhook
+          printf 'FROM scratch\nLABEL lab=unsigned-webhook\n' > /tmp/unsigned-webhook/Dockerfile
+          docker build -t ghcr.io/kakshidev56/minder-lab-unsigned-webhook:lab /tmp/unsigned-webhook
+          docker push ghcr.io/kakshidev56/minder-lab-unsigned-webhook:lab
+          digest=$(docker inspect --format='{{index .RepoDigests 0}}' ghcr.io/kakshidev56/minder-lab-unsigned-webhook:lab | cut -d@ -f2)
+          echo "unsigned-webhook digest: $digest"
